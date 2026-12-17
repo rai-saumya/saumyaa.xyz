@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SiteHeader } from "@/components/site-header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +26,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-background">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <footer className="border-t border-border">
+            <div className="mx-auto max-w-4xl px-6 py-8 text-sm text-muted">
+              © {new Date().getFullYear()} Saumya Rai. Built with Next.js.
+            </div>
+          </footer>
         </ThemeProvider>
       </body>
     </html>
